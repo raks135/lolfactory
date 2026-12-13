@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LOL Factory – TikTok connected</title>
+<style>body{font-family:system-ui,sans-serif;background:#111;color:#eee;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0}
+main{max-width:560px;padding:32px;text-align:center}h1{color:#FFD600}code{display:block;word-break:break-all;background:#222;padding:12px;border-radius:8px;margin-top:12px;font-size:12px}</style></head>
+<body><main><h1>LOL Factory</h1><p id="msg">Finishing TikTok connection…</p><code id="code"></code></main>
+<script>
+const q=new URLSearchParams(location.search);
+if(q.get('code')){document.getElementById('msg').textContent='TikTok authorised. You can close this tab.';document.getElementById('code').textContent=q.get('code');}
+else{document.getElementById('msg').textContent='No authorisation code: '+(q.get('error_description')||q.get('error')||'nothing received');document.getElementById('code').remove();}
+</script></body></html>
